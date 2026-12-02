@@ -31,8 +31,6 @@ static void vector_grow(Vector *v) {
     v->capacity = next;
 }
 
-// Contract: value points to an external object of the correct type.
-// In particular, it does not point into v->data (realloc may move it).
 static void vector_push_back(Vector *v, const void *value) {
     if (v->size == v->capacity) {
         vector_grow(v);

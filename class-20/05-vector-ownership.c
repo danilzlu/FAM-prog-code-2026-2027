@@ -21,8 +21,7 @@ static void vector_grow(Vector *v) {
     if (v->capacity == max) {
         abort();
     }
-    size_t next = v->capacity == 0 ? 1 :
-                  v->capacity > max / 2 ? max : 2 * v->capacity;
+    size_t next = v->capacity == 0 ? 1 : v->capacity > max / 2 ? max : 2 * v->capacity;
     void *data = realloc(v->data, next * v->element_size);
     if (data == NULL) {
         abort();
@@ -31,8 +30,6 @@ static void vector_grow(Vector *v) {
     v->capacity = next;
 }
 
-// Contract: value points to an external object of the correct type.
-// In particular, it does not point into v->data (realloc may move it).
 static void vector_push_back(Vector *v, const void *value) {
     if (v->size == v->capacity) {
         vector_grow(v);
@@ -52,7 +49,10 @@ static void vector_destroy(Vector *v) {
     *v = (Vector){0};
 }
 
-typedef struct { char *data; size_t length; } String;
+typedef struct {
+    char *data;
+    size_t length;
+} String;
 
 static String string_create(const char *text) {
     size_t n = strlen(text);
@@ -79,9 +79,8 @@ int main(int argc, char **argv) {
     printf("source: %s, stored: %s\n", s.data, copy->data);
     string_destroy(&s);
     if (argc > 1 && strcmp(argv[1], "--use-after-free") == 0) {
-        // INTENTIONAL UB: demonstrate with AddressSanitizer only.
         printf("%s\n", copy->data);
     }
-    // The shallow copy is now dangling. Do not dereference or free it.
+
     vector_destroy(&strings);
 }

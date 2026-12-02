@@ -101,7 +101,6 @@ static int cache_access(Cache *c, int key) {
         p = c->back;
         hash_erase(c, p);
         list_detach(c, p);
-        // Reuse the evicted node.
     } else {
         p = malloc(sizeof(*p));
         if (p == NULL) {

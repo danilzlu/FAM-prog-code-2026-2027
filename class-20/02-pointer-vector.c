@@ -33,7 +33,6 @@ static void *pointer_vector_get(const PointerVector *v, size_t index) {
 }
 
 static void pointer_vector_destroy(PointerVector *v) {
-    // Non-owning: never frees the objects pointed to by the entries.
     free(v->data);
     *v = (PointerVector){0};
 }
